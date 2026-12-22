@@ -1,0 +1,50 @@
+{%- comment -%}
+  Suprecom Free Shipping Bar: progress toward free shipping, updates live with the cart (Cart API).
+  Place in the header group or in the cart drawer/page. License: MIT
+{%- endcomment -%}
+{%- assign threshold = section.settings.threshold | times: 100 -%}
+<div id="sp-fs-{{ section.id }}" class="sp-fs" data-threshold="{{ threshold }}" data-total="{{ cart.total_price }}"
+  data-msg-start="{{ section.settings.msg_start | escape }}" data-msg-progress="{{ section.settings.msg_progress | escape }}" data-msg-done="{{ section.settings.msg_done | escape }}"
+  data-money="{{ 0 | money | escape }}" style="--sp-accent:{{ section.settings.accent }}">
+  <p class="sp-fs__msg" aria-live="polite"></p>
+  <div class="sp-fs__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><span class="sp-fs__fill"></span></div>
+</div>
+<style>
+  #sp-fs-{{ section.id }}{padding:.75rem 1rem;text-align:center;font-size:14px}
+  #sp-fs-{{ section.id }} .sp-fs__msg{margin:0 0 .5rem}
+  #sp-fs-{{ section.id }} .sp-fs__bar{height:6px;border-radius:99px;background:rgba(127,127,127,.25);overflow:hidden;max-width:420px;margin:0 auto}
+  #sp-fs-{{ section.id }} .sp-fs__fill{display:block;height:100%;width:0;background:var(--sp-accent);transition:width .4s}
+  @media (prefers-reduced-motion:reduce){#sp-fs-{{ section.id }} .sp-fs__fill{transition:none}}
+</style>
+<script>
+  (function(){
+    var el=document.getElementById('sp-fs-{{ section.id }}');if(!el)return;
+    var th=parseInt(el.dataset.threshold,10);
+    var fmt=function(c){return {{ 1 | money | json }}.replace(/[\d.,]+/,(c/100).toFixed(2)).replace(/\s+/g,' ');};
+    function render(total){
+      var left=th-total,pct=Math.max(0,Math.min(100,total/th*100));
+      var msg=total<=0?el.dataset.msgStart:(left>0?el.dataset.msgProgress:el.dataset.msgDone);
+      el.querySelector('.sp-fs__msg').textContent=msg.replace('{amount}',fmt(Math.max(left,0))).replace('{threshold}',fmt(th));
+      el.querySelector('.sp-fs__fill').style.width=pct+'%';
+      el.querySelector('.sp-fs__bar').setAttribute('aria-valuenow',Math.round(pct));
+    }
+    function refresh(){fetch((window.Shopify&&Shopify.routes?Shopify.routes.root:'/')+'cart.js').then(function(r){return r.json();}).then(function(c){render(c.total_price);});}
+    render(parseInt(el.dataset.total,10));
+    var of=window.fetch;window.fetch=function(){var p=of.apply(this,arguments);try{if(String(arguments[0]&&arguments[0].url||arguments[0]).indexOf('/cart/')>-1)p.then(function(){setTimeout(refresh,300);});}catch(e){}return p;};
+    document.addEventListener('cart:updated',refresh);
+  })();
+</script>
+{% schema %}
+{
+  "name": "Free shipping bar",
+  "tag": "section",
+  "settings": [
+    {"type":"number","id":"threshold","label":"Free shipping threshold (store currency)","default":50},
+    {"type":"color","id":"accent","label":"Bar color","default":"#FF4F2E"},
+    {"type":"text","id":"msg_start","label":"Empty cart message","default":"Free shipping on orders over {threshold}"},
+    {"type":"text","id":"msg_progress","label":"In progress message","info":"Use {amount} for the remaining amount","default":"You are {amount} away from free shipping"},
+    {"type":"text","id":"msg_done","label":"Reached message","default":"You've got free shipping!"}
+  ],
+  "presets": [{"name":"Free shipping bar"}]
+}
+{% endschema %}

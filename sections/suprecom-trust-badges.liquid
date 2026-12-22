@@ -1,0 +1,49 @@
+{%- comment -%}
+  Suprecom Trust Badges: row of icon + title + text blocks (shipping, returns, secure payment, support).
+  Works on any page; also good under the add-to-cart button. License: MIT
+{%- endcomment -%}
+<section id="sp-tb-{{ section.id }}" class="sp-tb" style="--sp-cols:{{ section.settings.cols }};--sp-accent:{{ section.settings.accent }}">
+  <div class="sp-tb__grid">
+    {%- for block in section.blocks -%}
+      <div class="sp-tb__item" {{ block.shopify_attributes }}>
+        {%- case block.settings.icon -%}
+          {%- when 'truck' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 6h13v10H1zM14 10h5l3 3v3h-8zM6 19a2 2 0 100-4 2 2 0 000 4zM18 19a2 2 0 100-4 2 2 0 000 4z"/></svg>
+          {%- when 'return' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 109-9H7M7 3L4 6l3 3"/></svg>
+          {%- when 'lock' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+          {%- when 'chat' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg>
+          {%- when 'heart' -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 10c0 6-8 11-8 11z"/></svg>
+          {%- else -%}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z"/></svg>
+        {%- endcase -%}
+        <h3>{{ block.settings.title | escape }}</h3>
+        {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+<style>
+  #sp-tb-{{ section.id }}{padding:2rem 1.25rem}
+  #sp-tb-{{ section.id }} .sp-tb__grid{display:grid;grid-template-columns:repeat(var(--sp-cols),1fr);gap:1.5rem;max-width:1100px;margin:0 auto;text-align:center}
+  #sp-tb-{{ section.id }} svg{width:32px;height:32px;fill:none;stroke:var(--sp-accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  #sp-tb-{{ section.id }} h3{margin:.5rem 0 .25rem;font-size:1rem}
+  #sp-tb-{{ section.id }} p{margin:0;font-size:.875rem;opacity:.8}
+  @media (max-width:749px){#sp-tb-{{ section.id }} .sp-tb__grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+{% schema %}
+{
+  "name": "Trust badges",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    {"type":"range","id":"cols","label":"Columns on desktop","min":2,"max":4,"step":1,"default":4},
+    {"type":"color","id":"accent","label":"Icon color","default":"#FF4F2E"}
+  ],
+  "blocks": [
+    {"type":"badge","name":"Badge","settings":[
+      {"type":"select","id":"icon","label":"Icon","options":[{"value":"truck","label":"Shipping"},{"value":"return","label":"Returns"},{"value":"lock","label":"Secure payment"},{"value":"chat","label":"Support"},{"value":"heart","label":"Heart"},{"value":"star","label":"Star"}],"default":"truck"},
+      {"type":"text","id":"title","label":"Title","default":"Fast shipping"},
+      {"type":"text","id":"text","label":"Text","default":"Ships in 1–2 business days"}
+    ]}
+  ],
+  "presets": [{"name":"Trust badges","blocks":[{"type":"badge"},{"type":"badge","settings":{"icon":"return","title":"Easy returns","text":"30 days to change your mind"}},{"type":"badge","settings":{"icon":"lock","title":"Secure checkout","text":"Encrypted payments"}},{"type":"badge","settings":{"icon":"chat","title":"Real support","text":"We reply within 24 hours"}}]}]
+}
+{% endschema %}

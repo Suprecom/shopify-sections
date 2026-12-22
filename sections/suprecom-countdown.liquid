@@ -1,0 +1,67 @@
+{%- comment -%}
+  Suprecom Countdown Timer: counts down to a fixed date/time (set in the editor), hides or shows a message when it ends.
+  License: MIT
+{%- endcomment -%}
+<section id="sp-cd-{{ section.id }}" class="sp-cd" data-end="{{ section.settings.end_date | escape }}" data-tz="{{ section.settings.tz | escape }}" data-ended="{{ section.settings.ended_action }}"
+  style="--sp-bg:{{ section.settings.bg }};--sp-fg:{{ section.settings.fg }}">
+  {%- if section.settings.heading != blank -%}<h2 class="sp-cd__h">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+  {%- if section.settings.text != blank -%}<p class="sp-cd__t">{{ section.settings.text | escape }}</p>{%- endif -%}
+  <div class="sp-cd__grid" role="timer" aria-live="off">
+    <div><b data-u="d">00</b><span>{{ section.settings.label_days | escape }}</span></div>
+    <div><b data-u="h">00</b><span>{{ section.settings.label_hours | escape }}</span></div>
+    <div><b data-u="m">00</b><span>{{ section.settings.label_minutes | escape }}</span></div>
+    <div><b data-u="s">00</b><span>{{ section.settings.label_seconds | escape }}</span></div>
+  </div>
+  <p class="sp-cd__end" hidden>{{ section.settings.ended_text | escape }}</p>
+  {%- if section.settings.button_label != blank -%}<a class="sp-cd__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>{%- endif -%}
+</section>
+<style>
+  #sp-cd-{{ section.id }}{background:var(--sp-bg);color:var(--sp-fg);text-align:center;padding:2.5rem 1.25rem}
+  #sp-cd-{{ section.id }} .sp-cd__h{margin:0 0 .5rem}
+  #sp-cd-{{ section.id }} .sp-cd__t{margin:0 0 1.25rem;opacity:.85}
+  #sp-cd-{{ section.id }} .sp-cd__grid{display:flex;justify-content:center;gap:1rem}
+  #sp-cd-{{ section.id }} .sp-cd__grid div{min-width:4.5rem}
+  #sp-cd-{{ section.id }} .sp-cd__grid b{display:block;font-size:2rem;font-variant-numeric:tabular-nums;line-height:1.1}
+  #sp-cd-{{ section.id }} .sp-cd__grid span{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+  #sp-cd-{{ section.id }} .sp-cd__btn{display:inline-block;margin-top:1.5rem;padding:.75rem 1.5rem;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none}
+</style>
+<script>
+  (function(){
+    var el=document.getElementById('sp-cd-{{ section.id }}');if(!el)return;
+    var raw=el.dataset.end;if(!raw)return;
+    var end=new Date(raw+(el.dataset.tz||'')).getTime();if(isNaN(end))return;
+    var u={d:el.querySelector('[data-u=d]'),h:el.querySelector('[data-u=h]'),m:el.querySelector('[data-u=m]'),s:el.querySelector('[data-u=s]')};
+    var grid=el.querySelector('.sp-cd__grid'),endEl=el.querySelector('.sp-cd__end'),timer;
+    function p(n){return n<10?'0'+n:''+n;}
+    function tick(){
+      var left=Math.floor((end-Date.now())/1000);
+      if(left<=0){clearInterval(timer);grid.hidden=true;
+        if(el.dataset.ended==='hide'&&!(window.Shopify&&Shopify.designMode)){el.hidden=true;}else{endEl.hidden=false;}return;}
+      u.d.textContent=p(Math.floor(left/86400));u.h.textContent=p(Math.floor(left%86400/3600));u.m.textContent=p(Math.floor(left%3600/60));u.s.textContent=p(left%60);
+    }
+    tick();timer=setInterval(tick,1000);
+  })();
+</script>
+{% schema %}
+{
+  "name": "Countdown timer",
+  "tag": "section",
+  "settings": [
+    {"type":"text","id":"heading","label":"Heading","default":"Sale ends soon"},
+    {"type":"text","id":"text","label":"Text","default":"Don't miss out"},
+    {"type":"text","id":"end_date","label":"End date and time","info":"Format: 2027-01-31T23:59:00","default":"2027-01-31T23:59:00"},
+    {"type":"text","id":"tz","label":"Timezone offset","info":"For example +01:00 or Z (UTC). Store timezone is not detected automatically.","default":"+01:00"},
+    {"type":"select","id":"ended_action","label":"When the timer ends","options":[{"value":"hide","label":"Hide section"},{"value":"message","label":"Show message"}],"default":"hide"},
+    {"type":"text","id":"ended_text","label":"Message after the end","default":"This offer has ended"},
+    {"type":"text","id":"label_days","label":"Days label","default":"Days"},
+    {"type":"text","id":"label_hours","label":"Hours label","default":"Hours"},
+    {"type":"text","id":"label_minutes","label":"Minutes label","default":"Min"},
+    {"type":"text","id":"label_seconds","label":"Seconds label","default":"Sec"},
+    {"type":"text","id":"button_label","label":"Button label","default":"Shop the sale"},
+    {"type":"url","id":"button_link","label":"Button link"},
+    {"type":"color","id":"bg","label":"Background","default":"#111114"},
+    {"type":"color","id":"fg","label":"Text","default":"#ffffff"}
+  ],
+  "presets": [{"name":"Countdown timer"}]
+}
+{% endschema %}

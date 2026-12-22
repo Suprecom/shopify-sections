@@ -1,0 +1,56 @@
+{%- comment -%}
+  Suprecom Sticky Add to Cart: bar that appears at the bottom after the main add-to-cart button scrolls out of view.
+  Product template only. It uses the theme's own product form (selected variant included), so it works with Dawn,
+  Horizon and most Online Store 2.0 themes. License: MIT
+{%- endcomment -%}
+{%- if product -%}
+<div id="sp-sa-{{ section.id }}" class="sp-sa" hidden style="--sp-bg:{{ section.settings.bg }};--sp-fg:{{ section.settings.fg }};--sp-btn:{{ section.settings.btn }}">
+  <div class="sp-sa__in">
+    {%- if section.settings.show_image and product.featured_image -%}
+      <img src="{{ product.featured_image | image_url: width: 120 }}" alt="" width="48" height="48" loading="lazy">
+    {%- endif -%}
+    <div class="sp-sa__t"><strong>{{ product.title | escape }}</strong><span class="sp-sa__p">{{ product.selected_or_first_available_variant.price | money }}</span></div>
+    <button type="button" class="sp-sa__btn" {% unless product.available %}disabled{% endunless %}>{% if product.available %}{{ section.settings.label | escape }}{% else %}{{ section.settings.sold_out | escape }}{% endif %}</button>
+  </div>
+</div>
+<style>
+  #sp-sa-{{ section.id }}{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--sp-bg);color:var(--sp-fg);box-shadow:0 -2px 12px rgba(0,0,0,.15);transform:translateY(100%);transition:transform .25s}
+  #sp-sa-{{ section.id }}.is-on{transform:none}
+  #sp-sa-{{ section.id }} .sp-sa__in{display:flex;align-items:center;gap:.75rem;max-width:1100px;margin:0 auto;padding:.6rem 1rem}
+  #sp-sa-{{ section.id }} img{border-radius:4px;object-fit:cover}
+  #sp-sa-{{ section.id }} .sp-sa__t{flex:1;min-width:0;display:flex;flex-direction:column}
+  #sp-sa-{{ section.id }} .sp-sa__t strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #sp-sa-{{ section.id }} .sp-sa__btn{background:var(--sp-btn);color:#fff;border:0;border-radius:4px;padding:.75rem 1.25rem;font:inherit;font-weight:600;cursor:pointer}
+  #sp-sa-{{ section.id }} .sp-sa__btn:disabled{opacity:.5;cursor:not-allowed}
+  @media (prefers-reduced-motion:reduce){#sp-sa-{{ section.id }}{transition:none}}
+</style>
+<script>
+  (function(){
+    var bar=document.getElementById('sp-sa-{{ section.id }}');if(!bar)return;
+    var form=document.querySelector('form[action*="/cart/add"]:not(#sp-sa-{{ section.id }} form)');if(!form)return;
+    var target=form.querySelector('[type=submit],button[name=add]')||form;
+    bar.hidden=false;
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(e){var gone=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;bar.classList.toggle('is-on',gone);},{threshold:0}).observe(target);
+    }
+    bar.querySelector('.sp-sa__btn').addEventListener('click',function(){
+      if(form.requestSubmit){form.requestSubmit(target.tagName==='BUTTON'?target:undefined);}else{target.click();}
+    });
+  })();
+</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Sticky add to cart",
+  "tag": "div",
+  "settings": [
+    {"type":"text","id":"label","label":"Button label","default":"Add to cart"},
+    {"type":"text","id":"sold_out","label":"Sold out label","default":"Sold out"},
+    {"type":"checkbox","id":"show_image","label":"Show product image","default":true},
+    {"type":"color","id":"bg","label":"Background","default":"#ffffff"},
+    {"type":"color","id":"fg","label":"Text","default":"#111114"},
+    {"type":"color","id":"btn","label":"Button","default":"#111114"}
+  ],
+  "presets": [{"name":"Sticky add to cart"}]
+}
+{% endschema %}

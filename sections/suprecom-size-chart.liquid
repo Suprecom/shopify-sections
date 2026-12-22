@@ -1,0 +1,56 @@
+{%- comment -%}
+  Suprecom Size Chart: "Size guide" button that opens an accessible dialog with a table.
+  Add to the product template. Table is entered as rows in the editor (one row per line, cells separated by |).
+  License: MIT
+{%- endcomment -%}
+<div id="sp-sc-{{ section.id }}" class="sp-sc">
+  <button type="button" class="sp-sc__open" aria-haspopup="dialog">{{ section.settings.button_label | escape }}</button>
+  <dialog class="sp-sc__dlg" aria-labelledby="sp-sc-t-{{ section.id }}">
+    <form method="dialog"><button class="sp-sc__x" aria-label="Close">&times;</button></form>
+    <h2 id="sp-sc-t-{{ section.id }}">{{ section.settings.title | escape }}</h2>
+    <div class="sp-sc__wrap">
+      <table>
+        {%- assign rows = section.settings.table | newline_to_br | split: '<br />' -%}
+        {%- for row in rows -%}
+          {%- assign line = row | strip -%}
+          {%- if line != blank -%}
+            {%- assign cells = line | split: '|' -%}
+            <tr>{%- for c in cells -%}{%- if forloop.parentloop.first -%}<th scope="col">{{ c | strip | escape }}</th>{%- else -%}<td>{{ c | strip | escape }}</td>{%- endif -%}{%- endfor -%}</tr>
+          {%- endif -%}
+        {%- endfor -%}
+      </table>
+    </div>
+    {%- if section.settings.note != blank -%}<p class="sp-sc__note">{{ section.settings.note | escape }}</p>{%- endif -%}
+  </dialog>
+</div>
+<style>
+  #sp-sc-{{ section.id }} .sp-sc__open{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:inherit;font:inherit}
+  #sp-sc-{{ section.id }} .sp-sc__dlg{max-width:min(90vw,640px);width:100%;border:0;border-radius:8px;padding:1.5rem;position:relative}
+  #sp-sc-{{ section.id }} .sp-sc__dlg::backdrop{background:rgba(0,0,0,.5)}
+  #sp-sc-{{ section.id }} .sp-sc__x{position:absolute;right:.75rem;top:.5rem;background:none;border:0;font-size:1.75rem;line-height:1;cursor:pointer}
+  #sp-sc-{{ section.id }} .sp-sc__wrap{overflow-x:auto}
+  #sp-sc-{{ section.id }} table{width:100%;border-collapse:collapse;text-align:center}
+  #sp-sc-{{ section.id }} th,#sp-sc-{{ section.id }} td{padding:.5rem .75rem;border-bottom:1px solid rgba(127,127,127,.3)}
+  #sp-sc-{{ section.id }} .sp-sc__note{font-size:.875rem;opacity:.8}
+</style>
+<script>
+  (function(){
+    var r=document.getElementById('sp-sc-{{ section.id }}');if(!r)return;
+    var d=r.querySelector('dialog');
+    r.querySelector('.sp-sc__open').addEventListener('click',function(){if(d.showModal)d.showModal();else d.setAttribute('open','');});
+    d.addEventListener('click',function(e){if(e.target===d)d.close();});
+  })();
+</script>
+{% schema %}
+{
+  "name": "Size chart popup",
+  "tag": "div",
+  "settings": [
+    {"type":"text","id":"button_label","label":"Button label","default":"Size guide"},
+    {"type":"text","id":"title","label":"Popup title","default":"Size guide"},
+    {"type":"textarea","id":"table","label":"Table","info":"One row per line, cells separated by |. First line is the header.","default":"Size | Chest (cm) | Waist (cm)\nS | 88-94 | 74-80\nM | 96-102 | 82-88\nL | 104-110 | 90-96"},
+    {"type":"text","id":"note","label":"Note under the table","default":"Measurements are body measurements, not garment."}
+  ],
+  "presets": [{"name":"Size chart popup"}]
+}
+{% endschema %}

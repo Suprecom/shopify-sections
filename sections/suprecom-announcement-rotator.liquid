@@ -1,0 +1,52 @@
+{%- comment -%}
+  Suprecom Announcement Rotator: rotating announcement bar, pure CSS/JS, no dependencies.
+  License: MIT
+{%- endcomment -%}
+<div id="sp-ann-{{ section.id }}" class="sp-ann" style="--sp-bg:{{ section.settings.bg }};--sp-fg:{{ section.settings.fg }}" role="region" aria-label="Announcements" data-interval="{{ section.settings.interval | times: 1000 }}">
+  <div class="sp-ann__track" aria-live="polite">
+    {%- for block in section.blocks -%}
+      <p class="sp-ann__item{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }}>
+        {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>{%- else -%}{{ block.settings.text | escape }}{%- endif -%}
+      </p>
+    {%- endfor -%}
+  </div>
+</div>
+<style>
+  #sp-ann-{{ section.id }}{background:var(--sp-bg);color:var(--sp-fg);text-align:center;font-size:{{ section.settings.size }}px;line-height:1.4;padding:.6rem 1rem;overflow:hidden}
+  #sp-ann-{{ section.id }} .sp-ann__track{display:grid}
+  #sp-ann-{{ section.id }} .sp-ann__item{grid-area:1/1;margin:0;opacity:0;transform:translateY(40%);transition:opacity .4s,transform .4s;pointer-events:none}
+  #sp-ann-{{ section.id }} .sp-ann__item.is-active{opacity:1;transform:none;pointer-events:auto}
+  #sp-ann-{{ section.id }} a{color:inherit;text-decoration:underline}
+  @media (prefers-reduced-motion:reduce){#sp-ann-{{ section.id }} .sp-ann__item{transition:none}}
+</style>
+<script>
+  (function(){
+    var root=document.getElementById('sp-ann-{{ section.id }}');if(!root)return;
+    var items=root.querySelectorAll('.sp-ann__item');if(items.length<2)return;
+    var i=0,ms=parseInt(root.dataset.interval,10)||5000,t;
+    function next(){items[i].classList.remove('is-active');i=(i+1)%items.length;items[i].classList.add('is-active');}
+    function start(){t=setInterval(next,ms);}function stop(){clearInterval(t);}
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){start();root.addEventListener('mouseenter',stop);root.addEventListener('mouseleave',start);}
+  })();
+</script>
+{% schema %}
+{
+  "name": "Announcement rotator",
+  "tag": "section",
+  "class": "sp-section",
+  "max_blocks": 6,
+  "settings": [
+    {"type":"color","id":"bg","label":"Background","default":"#111114"},
+    {"type":"color","id":"fg","label":"Text","default":"#ffffff"},
+    {"type":"range","id":"size","label":"Text size","min":11,"max":18,"step":1,"unit":"px","default":13},
+    {"type":"range","id":"interval","label":"Seconds per message","min":3,"max":10,"step":1,"default":5}
+  ],
+  "blocks": [
+    {"type":"message","name":"Message","settings":[
+      {"type":"text","id":"text","label":"Text","default":"Free shipping over $50"},
+      {"type":"url","id":"link","label":"Link (optional)"}
+    ]}
+  ],
+  "presets": [{"name":"Announcement rotator","blocks":[{"type":"message"},{"type":"message","settings":{"text":"30-day returns"}}]}]
+}
+{% endschema %}
