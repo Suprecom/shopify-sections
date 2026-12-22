@@ -7,7 +7,7 @@
 </div>
 <style>
   #sp-de-{{ section.id }}{padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;{% if section.settings.bg != blank %}background:{{ section.settings.bg }};{% endif %}{% if section.settings.fg != blank %}color:{{ section.settings.fg }};{% endif %}}
-  #sp-de-{{ section.id }} .sp-de__t{margin:0;font-size:14px;line-height:1.5;text-align:{{ section.settings.align }}}
+  #sp-de-{{ section.id }} .sp-de__t{margin:0 auto;max-width:1100px;padding:0 20px;box-sizing:border-box;font-size:14px;line-height:1.5;text-align:{{ section.settings.align }}}
   #sp-de-{{ section.id }} .sp-de__t strong{font-weight:700}
 </style>
 <script>

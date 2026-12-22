@@ -9,6 +9,16 @@ Free, dependency-free sections for Shopify themes. Built for Dawn and Horizon, a
 | `suprecom-trust-badges` | Icon row for shipping, returns, secure payment, support | Any page |
 | `suprecom-sticky-add-to-cart` | Bottom bar once the main add-to-cart button scrolls away | Product page |
 | `suprecom-size-chart` | "Size guide" button that opens a table in a dialog | Product page |
+| `suprecom-testimonials` | Swipeable customer quotes with stars and optional photo | Any page |
+| `suprecom-marquee` | Endless scrolling line of short phrases | Any page, header group |
+| `suprecom-comparison-table` | "Us versus others" table with check and cross marks | Any page |
+| `suprecom-before-after` | Drag to compare two images | Any page |
+| `suprecom-tabs` | Content in accessible tabs | Any page |
+| `suprecom-stats-counter` | Big numbers that count up when scrolled into view | Any page |
+| `suprecom-logo-cloud` | "Trusted by" logo row with optional links | Any page |
+| `suprecom-delivery-estimate` | Estimated delivery window computed in the browser | Product page or any page |
+| `suprecom-whatsapp-button` | Floating WhatsApp chat button with pre-filled message | Any page |
+| `suprecom-back-to-top` | Back-to-top button after scrolling | Any page |
 
 ## Install
 
@@ -18,7 +28,7 @@ Free, dependency-free sections for Shopify themes. Built for Dawn and Horizon, a
 
 ## Notes
 
-- Files pass Shopify Theme Check and were tested on a fresh Dawn theme (desktop and mobile). Settings labels are in English; translate them in the schema if you need other languages.
+- All sections load and render on a fresh Dawn theme (desktop and mobile). Every section has top and bottom padding settings except the floating buttons and the sticky add-to-cart bar. Settings labels are in English; translate them in the schema if you need other languages.
 - Always preview on a duplicate theme before publishing.
 - The free shipping bar threshold is in your store currency.
 
