@@ -10,8 +10,7 @@
 </a>
 {%- endif -%}
 <style>
-  #sp-wa-{{ section.id }}{padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;{% if section.settings.bg != blank %}background:{{ section.settings.bg }};{% endif %}{% if section.settings.fg != blank %}color:{{ section.settings.fg }};{% endif %}}
-  #sp-wa-{{ section.id }}{position:fixed;bottom:{{ section.settings.offset }}px;{{ section.settings.side }}:20px;z-index:39;display:flex;align-items:center;gap:8px;padding:12px;background:#25D366;color:#fff;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25);padding-top:12px;padding-bottom:12px;background-color:#25D366}
+  #sp-wa-{{ section.id }}{position:fixed;bottom:{{ section.settings.offset }}px;{{ section.settings.side }}:20px;z-index:39;display:flex;align-items:center;gap:8px;padding:12px;background:#25D366;color:#fff;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.25)}
   #sp-wa-{{ section.id }} svg{width:28px;height:28px;fill:currentColor}
   #sp-wa-{{ section.id }} span{font-weight:600;padding-right:6px}
   @media (max-width:749px){#sp-wa-{{ section.id }} span{display:none}}

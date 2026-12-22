@@ -4,7 +4,6 @@
 {%- endcomment -%}
 <button type="button" id="sp-bt-{{ section.id }}" class="sp-bt" hidden aria-label="{{ section.settings.label | escape }}">&#8593;</button>
 <style>
-  #sp-bt-{{ section.id }}{padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;{% if section.settings.bg != blank %}background:{{ section.settings.bg }};{% endif %}{% if section.settings.fg != blank %}color:{{ section.settings.fg }};{% endif %}}
   #sp-bt-{{ section.id }}{position:fixed;bottom:{{ section.settings.offset }}px;{{ section.settings.side }}:20px;z-index:38;width:44px;height:44px;border-radius:50%;border:0;background:{{ section.settings.btn }};color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
   #sp-bt-{{ section.id }}:focus-visible{outline:2px solid {{ section.settings.btn }};outline-offset:3px}
 </style>
