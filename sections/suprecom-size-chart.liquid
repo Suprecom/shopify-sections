@@ -24,14 +24,15 @@
   </dialog>
 </div>
 <style>
+  #sp-sc-{{ section.id }}{padding:16px 20px;text-align:center}
   #sp-sc-{{ section.id }} .sp-sc__open{background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;color:inherit;font:inherit}
-  #sp-sc-{{ section.id }} .sp-sc__dlg{max-width:min(90vw,640px);width:100%;border:0;border-radius:8px;padding:1.5rem;position:relative}
+  #sp-sc-{{ section.id }} .sp-sc__dlg{max-width:min(90vw,640px);width:100%;border:0;border-radius:8px;padding:24px;position:relative}
   #sp-sc-{{ section.id }} .sp-sc__dlg::backdrop{background:rgba(0,0,0,.5)}
-  #sp-sc-{{ section.id }} .sp-sc__x{position:absolute;right:.75rem;top:.5rem;background:none;border:0;font-size:1.75rem;line-height:1;cursor:pointer}
+  #sp-sc-{{ section.id }} .sp-sc__x{position:absolute;right:12px;top:8px;background:none;border:0;font-size:28px;line-height:1;cursor:pointer}
   #sp-sc-{{ section.id }} .sp-sc__wrap{overflow-x:auto}
   #sp-sc-{{ section.id }} table{width:100%;border-collapse:collapse;text-align:center}
-  #sp-sc-{{ section.id }} th,#sp-sc-{{ section.id }} td{padding:.5rem .75rem;border-bottom:1px solid rgba(127,127,127,.3)}
-  #sp-sc-{{ section.id }} .sp-sc__note{font-size:.875rem;opacity:.8}
+  #sp-sc-{{ section.id }} th,#sp-sc-{{ section.id }} td{padding:8px 12px;border-bottom:1px solid rgba(127,127,127,.3)}
+  #sp-sc-{{ section.id }} .sp-sc__note{font-size:14px;opacity:.8}
 </style>
 <script>
   (function(){

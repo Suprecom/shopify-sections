@@ -16,14 +16,14 @@
   {%- if section.settings.button_label != blank -%}<a class="sp-cd__btn" href="{{ section.settings.button_link }}">{{ section.settings.button_label | escape }}</a>{%- endif -%}
 </section>
 <style>
-  #sp-cd-{{ section.id }}{background:var(--sp-bg);color:var(--sp-fg);text-align:center;padding:2.5rem 1.25rem}
-  #sp-cd-{{ section.id }} .sp-cd__h{margin:0 0 .5rem}
-  #sp-cd-{{ section.id }} .sp-cd__t{margin:0 0 1.25rem;opacity:.85}
-  #sp-cd-{{ section.id }} .sp-cd__grid{display:flex;justify-content:center;gap:1rem}
-  #sp-cd-{{ section.id }} .sp-cd__grid div{min-width:4.5rem}
-  #sp-cd-{{ section.id }} .sp-cd__grid b{display:block;font-size:2rem;font-variant-numeric:tabular-nums;line-height:1.1}
-  #sp-cd-{{ section.id }} .sp-cd__grid span{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
-  #sp-cd-{{ section.id }} .sp-cd__btn{display:inline-block;margin-top:1.5rem;padding:.75rem 1.5rem;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none}
+  #sp-cd-{{ section.id }}{background:var(--sp-bg);color:var(--sp-fg);text-align:center;padding:40px 20px}
+  #sp-cd-{{ section.id }} .sp-cd__h{margin:0 0 8px;color:inherit}
+  #sp-cd-{{ section.id }} .sp-cd__t{margin:0 0 20px;opacity:.85}
+  #sp-cd-{{ section.id }} .sp-cd__grid{display:flex;justify-content:center;gap:16px}
+  #sp-cd-{{ section.id }} .sp-cd__grid div{min-width:72px}
+  #sp-cd-{{ section.id }} .sp-cd__grid b{display:block;font-size:32px;font-variant-numeric:tabular-nums;line-height:1.1}
+  #sp-cd-{{ section.id }} .sp-cd__grid span{font-size:12px;text-transform:uppercase;letter-spacing:.06em;opacity:.8}
+  #sp-cd-{{ section.id }} .sp-cd__btn{display:inline-block;margin-top:24px;padding:12px 24px;border:1px solid currentColor;border-radius:4px;color:inherit;text-decoration:none}
 </style>
 <script>
   (function(){

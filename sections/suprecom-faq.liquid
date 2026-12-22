@@ -23,15 +23,15 @@
 </script>
 {%- endif -%}
 <style>
-  #sp-faq-{{ section.id }}{max-width:var(--sp-max);margin:0 auto;padding:3rem 1.25rem}
-  #sp-faq-{{ section.id }} .sp-faq__h{margin:0 0 1.5rem;text-align:center}
+  #sp-faq-{{ section.id }}{max-width:var(--sp-max);margin:0 auto;padding:48px 20px}
+  #sp-faq-{{ section.id }} .sp-faq__h{margin:0 0 24px;text-align:center}
   #sp-faq-{{ section.id }} .sp-faq__item{border-bottom:1px solid rgba(127,127,127,.3)}
-  #sp-faq-{{ section.id }} summary{cursor:pointer;list-style:none;padding:1rem 2rem 1rem 0;font-weight:600;position:relative}
+  #sp-faq-{{ section.id }} summary{cursor:pointer;list-style:none;padding:16px 32px 16px 0;font-weight:600;position:relative}
   #sp-faq-{{ section.id }} summary::-webkit-details-marker{display:none}
-  #sp-faq-{{ section.id }} summary::after{content:"+";position:absolute;right:.25rem;top:1rem;transition:transform .2s}
+  #sp-faq-{{ section.id }} summary::after{content:"+";position:absolute;right:4px;top:16px;transition:transform .2s}
   #sp-faq-{{ section.id }} details[open] summary::after{transform:rotate(45deg)}
   #sp-faq-{{ section.id }} summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
-  #sp-faq-{{ section.id }} .sp-faq__a{padding:0 0 1.25rem;line-height:1.6}
+  #sp-faq-{{ section.id }} .sp-faq__a{padding:0 0 20px;line-height:1.6}
   @media (prefers-reduced-motion:reduce){#sp-faq-{{ section.id }} summary::after{transition:none}}
 </style>
 {% schema %}

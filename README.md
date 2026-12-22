@@ -20,7 +20,7 @@ Free, dependency-free sections for Shopify themes. Built for Dawn and Horizon, a
 
 ## Notes
 
-- Files pass Shopify Theme Check and were smoke-tested in Chrome (desktop and mobile). Settings labels are in English; translate them in the schema if you need other languages.
+- Files pass Shopify Theme Check and were tested on a fresh Dawn theme (desktop and mobile). Settings labels are in English; translate them in the schema if you need other languages.
 - Always preview on a duplicate theme before publishing.
 - The free shipping bar threshold is in your store currency.
 
