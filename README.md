@@ -6,7 +6,6 @@ Free, dependency-free sections for Shopify themes. Built for Dawn and Horizon, a
 |---|---|---|
 | `suprecom-announcement-rotator` | Rotating announcement bar, pauses on hover, respects reduced motion | Header group |
 | `suprecom-free-shipping-bar` | Progress toward free shipping, updates when the cart changes | Header group or cart |
-| `suprecom-faq` | Accessible accordion plus FAQPage structured data for Google | Any page |
 | `suprecom-countdown` | Countdown to a date, hides or shows a message at the end | Any page |
 | `suprecom-trust-badges` | Icon row for shipping, returns, secure payment, support | Any page |
 | `suprecom-sticky-add-to-cart` | Bottom bar once the main add-to-cart button scrolls away | Product page |
