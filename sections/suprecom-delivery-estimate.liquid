@@ -1,0 +1,51 @@
+{%- comment -%}
+  Suprecom Delivery estimate: shows the estimated delivery window and a cut-off countdown, calculated in the visitor's browser.
+  License: MIT
+{%- endcomment -%}
+<div id="sp-de-{{ section.id }}" class="sp-de" data-cut="{{ section.settings.cutoff }}" data-prep="{{ section.settings.prep_days }}" data-min="{{ section.settings.min_days }}" data-max="{{ section.settings.max_days }}" data-weekends="{{ section.settings.skip_weekends }}" data-text="{{ section.settings.text | escape }}" data-late="{{ section.settings.text_late | escape }}">
+  <p class="sp-de__t" aria-live="polite"></p>
+</div>
+<style>
+  #sp-de-{{ section.id }}{padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;{% if section.settings.bg != blank %}background:{{ section.settings.bg }};{% endif %}{% if section.settings.fg != blank %}color:{{ section.settings.fg }};{% endif %}}
+  #sp-de-{{ section.id }} .sp-de__t{margin:0;font-size:14px;line-height:1.5;text-align:{{ section.settings.align }}}
+  #sp-de-{{ section.id }} .sp-de__t strong{font-weight:700}
+</style>
+<script>
+(function(){
+  var el=document.getElementById('sp-de-{{ section.id }}');if(!el)return;
+  var cut=parseInt(el.dataset.cut,10),prep=parseInt(el.dataset.prep,10),mn=parseInt(el.dataset.min,10),mx=parseInt(el.dataset.max,10),skip=el.dataset.weekends==='true';
+  var now=new Date(),late=now.getHours()>=cut;
+  function addDays(d,n){var x=new Date(d.getTime()),a=0;while(a<n){x.setDate(x.getDate()+1);if(!skip||(x.getDay()!==0&&x.getDay()!==6))a++;}return x;}
+  var start=late?addDays(now,1):now;
+  if(skip&&(start.getDay()===0||start.getDay()===6))start=addDays(start,1);
+  var ship=addDays(start,prep),from=addDays(ship,mn),to=addDays(ship,mx);
+  var f=new Intl.DateTimeFormat(document.documentElement.lang||undefined,{weekday:'short',day:'numeric',month:'short'});
+  var left=late?'':(cut-now.getHours()-1)+'h '+(59-now.getMinutes())+'m';
+  var t=(late?el.dataset.late:el.dataset.text).replace('{from}',f.format(from)).replace('{to}',f.format(to)).replace('{time}',left);
+  el.querySelector('.sp-de__t').textContent=t;
+})();
+</script>
+{% schema %}
+{
+  "name": "Delivery estimate",
+  "tag": "section",
+  "settings": [
+    {"type": "text", "id": "text", "label": "Text", "info": "Use {from}, {to} and {time} (time left to order)", "default": "Order within {time} and get it between {from} and {to}"},
+    {"type": "text", "id": "text_late", "label": "Text after cut-off", "info": "Use {from} and {to}", "default": "Order now and get it between {from} and {to}"},
+    {"type": "range", "id": "cutoff", "label": "Order cut-off hour (visitor's local time)", "min": 1, "max": 23, "step": 1, "default": 15},
+    {"type": "range", "id": "prep_days", "label": "Processing days", "min": 0, "max": 10, "step": 1, "default": 1},
+    {"type": "range", "id": "min_days", "label": "Delivery days (fastest)", "min": 1, "max": 30, "step": 1, "default": 3},
+    {"type": "range", "id": "max_days", "label": "Delivery days (slowest)", "min": 1, "max": 30, "step": 1, "default": 5},
+    {"type": "checkbox", "id": "skip_weekends", "label": "Skip weekends", "default": true},
+    {"type": "text_alignment", "id": "align", "label": "Text alignment", "default": "left"},
+    {"type": "color", "id": "bg", "label": "Background"},
+    {"type": "color", "id": "fg", "label": "Text color"},
+    {"type": "header", "content": "Section spacing"},
+    {"type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 8},
+    {"type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 8}
+  ],
+  "presets": [
+    {"name": "Delivery estimate"}
+  ]
+}
+{% endschema %}

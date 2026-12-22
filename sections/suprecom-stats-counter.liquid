@@ -1,0 +1,60 @@
+{%- comment -%}
+  Suprecom Stats counter: big numbers that count up when scrolled into view.
+  License: MIT
+{%- endcomment -%}
+<section id="sp-st-{{ section.id }}" class="sp-st">
+  {%- if section.settings.heading != blank -%}<h2 class="sp-st__h">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+  <div class="sp-st__grid">
+    {%- for block in section.blocks -%}
+      <div class="sp-st__item" {{ block.shopify_attributes }}>
+        <b class="sp-st__n" data-to="{{ block.settings.number }}" data-dec="{{ block.settings.decimals }}">{{ block.settings.prefix | escape }}{{ block.settings.number }}{{ block.settings.suffix | escape }}</b>
+        <span>{{ block.settings.label | escape }}</span>
+        <i hidden data-pre="{{ block.settings.prefix | escape }}" data-suf="{{ block.settings.suffix | escape }}"></i>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+<style>
+  #sp-st-{{ section.id }}{padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;{% if section.settings.bg != blank %}background:{{ section.settings.bg }};{% endif %}{% if section.settings.fg != blank %}color:{{ section.settings.fg }};{% endif %}}
+  #sp-st-{{ section.id }} .sp-st__h{text-align:center;margin:0 0 24px;color:inherit}
+  #sp-st-{{ section.id }} .sp-st__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;max-width:1000px;margin:0 auto;padding:0 20px;text-align:center}
+  #sp-st-{{ section.id }} .sp-st__n{display:block;font-size:{{ section.settings.size }}px;line-height:1.1;font-variant-numeric:tabular-nums;color:{{ section.settings.accent }}}
+  #sp-st-{{ section.id }} .sp-st__item span{font-size:14px;opacity:.8}
+</style>
+<script>
+(function(){
+  var r=document.getElementById('sp-st-{{ section.id }}');if(!r)return;
+  var nums=[].slice.call(r.querySelectorAll('.sp-st__n'));
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
+  function run(n){
+    var i=n.parentNode.querySelector('i'),to=parseFloat(n.dataset.to),dec=parseInt(n.dataset.dec,10)||0,t0=null;
+    if(isNaN(to))return;
+    function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1500,1),e=1-Math.pow(1-p,3);n.textContent=i.dataset.pre+(to*e).toFixed(dec)+i.dataset.suf;if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  }
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target);}});},{threshold:.4});
+  nums.forEach(function(n){io.observe(n);});
+})();
+</script>
+{% schema %}
+{
+  "name": "Stats counter",
+  "tag": "section",
+  "settings": [
+    {"type": "text", "id": "heading", "label": "Heading"},
+    {"type": "range", "id": "size", "label": "Number size", "min": 28, "max": 80, "step": 4, "unit": "px", "default": 44},
+    {"type": "color", "id": "accent", "label": "Number color", "default": "#FF4F2E"},
+    {"type": "color", "id": "bg", "label": "Background"},
+    {"type": "color", "id": "fg", "label": "Text color"},
+    {"type": "header", "content": "Section spacing"},
+    {"type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36},
+    {"type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36}
+  ],
+  "blocks": [
+    {"type": "stat", "name": "Stat", "settings": [{"type": "text", "id": "prefix", "label": "Before the number"}, {"type": "number", "id": "number", "label": "Number", "default": 30}, {"type": "range", "id": "decimals", "label": "Decimals", "min": 0, "max": 2, "step": 1, "default": 0}, {"type": "text", "id": "suffix", "label": "After the number", "default": "+"}, {"type": "text", "id": "label", "label": "Label", "default": "Stores built"}]}
+  ],
+  "presets": [
+    {"name": "Stats counter", "blocks": [{"type": "stat"}, {"type": "stat", "settings": {"number": 4, "suffix": " years", "label": "Of ongoing support"}}, {"type": "stat", "settings": {"number": 24, "suffix": "h", "label": "Typical fix time"}}]}
+  ]
+}
+{% endschema %}

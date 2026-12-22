@@ -1,0 +1,48 @@
+{%- comment -%}
+  Suprecom Marquee ticker: endless scrolling line of text or short phrases, pauses on hover and respects reduced motion.
+  License: MIT
+{%- endcomment -%}
+<div id="sp-mq-{{ section.id }}" class="sp-mq" style="--sp-speed:{{ section.settings.speed }}s">
+  <div class="sp-mq__track">
+    {%- for copy in (1..2) -%}
+      <ul class="sp-mq__list"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+        {%- for block in section.blocks -%}
+          <li class="sp-mq__item" {% if copy == 1 %}{{ block.shopify_attributes }}{% endif %}>{{ block.settings.text | escape }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endfor -%}
+  </div>
+</div>
+<style>
+  #sp-mq-{{ section.id }}{padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;{% if section.settings.bg != blank %}background:{{ section.settings.bg }};{% endif %}{% if section.settings.fg != blank %}color:{{ section.settings.fg }};{% endif %}}
+  #sp-mq-{{ section.id }}{overflow:hidden;white-space:nowrap;font-size:{{ section.settings.size }}px}
+  #sp-mq-{{ section.id }} .sp-mq__track{display:flex;width:max-content;animation:sp-mq-{{ section.id }} var(--sp-speed) linear infinite}
+  #sp-mq-{{ section.id }}:hover .sp-mq__track{animation-play-state:paused}
+  #sp-mq-{{ section.id }} .sp-mq__list{display:flex;list-style:none;margin:0;padding:0}
+  #sp-mq-{{ section.id }} .sp-mq__item{padding:0 24px}
+  #sp-mq-{{ section.id }} .sp-mq__item::after{content:"{{ section.settings.separator | escape }}";margin-left:48px;opacity:.6}
+  @keyframes sp-mq-{{ section.id }}{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){#sp-mq-{{ section.id }} .sp-mq__track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
+</style>
+{% schema %}
+{
+  "name": "Marquee ticker",
+  "tag": "section",
+  "settings": [
+    {"type": "range", "id": "speed", "label": "Seconds per loop", "min": 10, "max": 60, "step": 2, "default": 30},
+    {"type": "range", "id": "size", "label": "Text size", "min": 12, "max": 48, "step": 2, "unit": "px", "default": 20},
+    {"type": "text", "id": "separator", "label": "Separator", "default": "•"},
+    {"type": "color", "id": "bg", "label": "Background", "default": "#111114"},
+    {"type": "color", "id": "fg", "label": "Text color", "default": "#ffffff"},
+    {"type": "header", "content": "Section spacing"},
+    {"type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 12},
+    {"type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 12}
+  ],
+  "blocks": [
+    {"type": "item", "name": "Phrase", "settings": [{"type": "text", "id": "text", "label": "Text", "default": "Free shipping over $50"}]}
+  ],
+  "presets": [
+    {"name": "Marquee ticker", "blocks": [{"type": "item"}, {"type": "item", "settings": {"text": "30-day returns"}}, {"type": "item", "settings": {"text": "Made to order"}}, {"type": "item", "settings": {"text": "Secure checkout"}}]}
+  ]
+}
+{% endschema %}

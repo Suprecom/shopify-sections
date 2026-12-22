@@ -18,6 +18,7 @@
   #sp-ann-{{ section.id }} .sp-ann__item.is-active{opacity:1;transform:none;pointer-events:auto}
   #sp-ann-{{ section.id }} a{color:inherit;text-decoration:underline}
   @media (prefers-reduced-motion:reduce){#sp-ann-{{ section.id }} .sp-ann__item{transition:none}}
+#sp-ann-{{ section.id }}{padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px}
 </style>
 <script>
   (function(){
@@ -36,6 +37,9 @@
   "class": "sp-section",
   "max_blocks": 6,
   "settings": [
+    {"type":"header","content":"Section spacing"},
+    {"type":"range","id":"padding_top","label":"Top padding","min":0,"max":100,"step":4,"unit":"px","default":8},
+    {"type":"range","id":"padding_bottom","label":"Bottom padding","min":0,"max":100,"step":4,"unit":"px","default":8},
     {"type":"color","id":"bg","label":"Background","default":"#111114"},
     {"type":"color","id":"fg","label":"Text","default":"#ffffff"},
     {"type":"range","id":"size","label":"Text size","min":11,"max":18,"step":1,"unit":"px","default":13},

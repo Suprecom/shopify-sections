@@ -1,0 +1,55 @@
+{%- comment -%}
+  Suprecom Comparison table: us versus the alternative, row by row, with check and cross marks.
+  License: MIT
+{%- endcomment -%}
+<section id="sp-ct-{{ section.id }}" class="sp-ct">
+  {%- if section.settings.heading != blank -%}<h2 class="sp-ct__h">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+  <div class="sp-ct__wrap">
+    <table>
+      <thead><tr><th scope="col"><span class="sp-ct__sr">Feature</span></th><th scope="col" class="sp-ct__us">{{ section.settings.us | escape }}</th><th scope="col">{{ section.settings.them | escape }}</th></tr></thead>
+      <tbody>
+        {%- for block in section.blocks -%}
+          <tr {{ block.shopify_attributes }}>
+            <th scope="row">{{ block.settings.feature | escape }}</th>
+            <td class="sp-ct__us">{%- if block.settings.us -%}<span aria-label="Yes">&#10003;</span>{%- else -%}<span aria-label="No">&#10005;</span>{%- endif -%}</td>
+            <td>{%- if block.settings.them -%}<span aria-label="Yes">&#10003;</span>{%- else -%}<span aria-label="No">&#10005;</span>{%- endif -%}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+  </div>
+</section>
+<style>
+  #sp-ct-{{ section.id }}{padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;{% if section.settings.bg != blank %}background:{{ section.settings.bg }};{% endif %}{% if section.settings.fg != blank %}color:{{ section.settings.fg }};{% endif %}}
+  #sp-ct-{{ section.id }} .sp-ct__h{text-align:center;margin:0 0 24px;color:inherit}
+  #sp-ct-{{ section.id }} .sp-ct__wrap{max-width:760px;margin:0 auto;padding:0 20px;overflow-x:auto}
+  #sp-ct-{{ section.id }} table{width:100%;border-collapse:collapse;text-align:center}
+  #sp-ct-{{ section.id }} th,#sp-ct-{{ section.id }} td{padding:12px 10px;border-bottom:1px solid rgba(127,127,127,.3)}
+  #sp-ct-{{ section.id }} tbody th{text-align:left;font-weight:500}
+  #sp-ct-{{ section.id }} .sp-ct__us{background:rgba(127,127,127,.08);color:{{ section.settings.accent }};font-weight:700}
+  #sp-ct-{{ section.id }} td:not(.sp-ct__us){opacity:.7}
+  #sp-ct-{{ section.id }} .sp-ct__sr{position:absolute;left:-9999px}
+</style>
+{% schema %}
+{
+  "name": "Comparison table",
+  "tag": "section",
+  "settings": [
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Why choose us"},
+    {"type": "text", "id": "us", "label": "Our column title", "default": "Us"},
+    {"type": "text", "id": "them", "label": "Other column title", "default": "Others"},
+    {"type": "color", "id": "accent", "label": "Our column color", "default": "#FF4F2E"},
+    {"type": "color", "id": "bg", "label": "Background"},
+    {"type": "color", "id": "fg", "label": "Text color"},
+    {"type": "header", "content": "Section spacing"},
+    {"type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36},
+    {"type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36}
+  ],
+  "blocks": [
+    {"type": "row", "name": "Row", "settings": [{"type": "text", "id": "feature", "label": "Feature", "default": "Fast delivery"}, {"type": "checkbox", "id": "us", "label": "We offer it", "default": true}, {"type": "checkbox", "id": "them", "label": "Others offer it", "default": false}]}
+  ],
+  "presets": [
+    {"name": "Comparison table", "blocks": [{"type": "row"}, {"type": "row", "settings": {"feature": "30-day returns", "them": true}}, {"type": "row", "settings": {"feature": "Real human support"}}]}
+  ]
+}
+{% endschema %}

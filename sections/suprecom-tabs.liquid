@@ -1,0 +1,61 @@
+{%- comment -%}
+  Suprecom Tabs: content in accessible tabs (description, shipping, care...). Works on any page.
+  License: MIT
+{%- endcomment -%}
+<section id="sp-tb2-{{ section.id }}" class="sp-tabs">
+  <div class="sp-tabs__in">
+    <div class="sp-tabs__list" role="tablist" aria-label="{{ section.settings.heading | escape }}">
+      {%- for block in section.blocks -%}
+        <button type="button" role="tab" id="sp-tab-{{ section.id }}-{{ forloop.index }}" aria-controls="sp-pnl-{{ section.id }}-{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.title | escape }}</button>
+      {%- endfor -%}
+    </div>
+    {%- for block in section.blocks -%}
+      <div class="sp-tabs__panel" role="tabpanel" id="sp-pnl-{{ section.id }}-{{ forloop.index }}" aria-labelledby="sp-tab-{{ section.id }}-{{ forloop.index }}"{% unless forloop.first %} hidden{% endunless %}>{{ block.settings.content }}</div>
+    {%- endfor -%}
+  </div>
+</section>
+<style>
+  #sp-tb2-{{ section.id }}{padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px;{% if section.settings.bg != blank %}background:{{ section.settings.bg }};{% endif %}{% if section.settings.fg != blank %}color:{{ section.settings.fg }};{% endif %}}
+  #sp-tb2-{{ section.id }} .sp-tabs__in{max-width:{{ section.settings.width }}px;margin:0 auto;padding:0 20px}
+  #sp-tb2-{{ section.id }} .sp-tabs__list{display:flex;gap:4px;border-bottom:1px solid rgba(127,127,127,.35);overflow-x:auto}
+  #sp-tb2-{{ section.id }} [role=tab]{background:none;border:0;padding:12px 16px;font:inherit;color:inherit;cursor:pointer;opacity:.65;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+  #sp-tb2-{{ section.id }} [role=tab][aria-selected=true]{opacity:1;font-weight:600;border-bottom-color:{{ section.settings.accent }}}
+  #sp-tb2-{{ section.id }} [role=tab]:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+  #sp-tb2-{{ section.id }} .sp-tabs__panel{padding:20px 0;line-height:1.6}
+</style>
+<script>
+(function(){
+  var r=document.getElementById('sp-tb2-{{ section.id }}');if(!r)return;
+  var tabs=[].slice.call(r.querySelectorAll('[role=tab]')),panels=[].slice.call(r.querySelectorAll('[role=tabpanel]'));
+  function pick(n,f){tabs.forEach(function(t,i){var on=i===n;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;panels[i].hidden=!on;if(on&&f)t.focus();});}
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(i,false);});
+    t.addEventListener('keydown',function(e){
+      var n=i;if(e.key==='ArrowRight')n=(i+1)%tabs.length;else if(e.key==='ArrowLeft')n=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')n=0;else if(e.key==='End')n=tabs.length-1;else return;
+      e.preventDefault();pick(n,true);
+    });
+  });
+})();
+</script>
+{% schema %}
+{
+  "name": "Tabs",
+  "tag": "section",
+  "settings": [
+    {"type": "text", "id": "heading", "label": "Accessibility label", "default": "Product information"},
+    {"type": "range", "id": "width", "label": "Max width", "min": 500, "max": 1100, "step": 50, "unit": "px", "default": 800},
+    {"type": "color", "id": "accent", "label": "Active tab color", "default": "#FF4F2E"},
+    {"type": "color", "id": "bg", "label": "Background"},
+    {"type": "color", "id": "fg", "label": "Text color"},
+    {"type": "header", "content": "Section spacing"},
+    {"type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36},
+    {"type": "range", "id": "padding_bottom", "label": "Bottom padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36}
+  ],
+  "blocks": [
+    {"type": "tab", "name": "Tab", "settings": [{"type": "text", "id": "title", "label": "Title", "default": "Description"}, {"type": "richtext", "id": "content", "label": "Content", "default": "<p>Tell customers about this product.</p>"}]}
+  ],
+  "presets": [
+    {"name": "Tabs", "blocks": [{"type": "tab"}, {"type": "tab", "settings": {"title": "Shipping", "content": "<p>Orders ship within 1-2 business days.</p>"}}, {"type": "tab", "settings": {"title": "Care", "content": "<p>Machine wash cold.</p>"}}]}
+  ]
+}
+{% endschema %}

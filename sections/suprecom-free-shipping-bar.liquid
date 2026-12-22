@@ -15,6 +15,7 @@
   #sp-fs-{{ section.id }} .sp-fs__bar{height:6px;border-radius:99px;background:rgba(127,127,127,.25);overflow:hidden;max-width:420px;margin:0 auto}
   #sp-fs-{{ section.id }} .sp-fs__fill{display:block;height:100%;width:0;background:var(--sp-accent);transition:width .4s}
   @media (prefers-reduced-motion:reduce){#sp-fs-{{ section.id }} .sp-fs__fill{transition:none}}
+#sp-fs-{{ section.id }}{padding-top:{{ section.settings.padding_top }}px;padding-bottom:{{ section.settings.padding_bottom }}px}
 </style>
 <script>
   (function(){
@@ -39,6 +40,9 @@
   "name": "Free shipping bar",
   "tag": "section",
   "settings": [
+    {"type":"header","content":"Section spacing"},
+    {"type":"range","id":"padding_top","label":"Top padding","min":0,"max":100,"step":4,"unit":"px","default":8},
+    {"type":"range","id":"padding_bottom","label":"Bottom padding","min":0,"max":100,"step":4,"unit":"px","default":8},
     {"type":"number","id":"threshold","label":"Free shipping threshold (store currency)","default":50},
     {"type":"color","id":"accent","label":"Bar color","default":"#FF4F2E"},
     {"type":"text","id":"msg_start","label":"Empty cart message","default":"Free shipping on orders over {threshold}"},
